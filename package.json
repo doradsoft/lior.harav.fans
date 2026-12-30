@@ -1,0 +1,28 @@
+{
+  "name": "lior.harav.fans",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/check-export.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/suez-one": "6.0.0",
+    "@rabbi-kit/react": "https://github.com/doradsoft/rabbi-kit/releases/download/v0.1.0/rabbi-kit-react-0.1.0.tgz",
+    "lucide-react": "1.97.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "typescript": "6.0.3"
+  }
+}
