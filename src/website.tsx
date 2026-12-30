@@ -4,6 +4,7 @@ import { Site } from "@rabbi-kit/react";
 import { HebronTitle, Seal } from "./art";
 import { edition } from "./catalog";
 import { Profile } from "./profile";
+import "./reading-room.css";
 
 export function Website() {
   return (

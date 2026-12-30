@@ -13,7 +13,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [the local site](http://localhost:3000/). Edit [the catalog](src/catalog.ts), [page composition](src/profile.tsx) or [theme](src/theme.css). The [Hebron scene](src/hebron.tsx) connects to the [panorama](src/israel.tsx). The [directory cover](src/cover.tsx) is exported separately for harav.fans.
+Open [the local site](http://localhost:3000/). Edit the [public page](src/landscape.tsx) and [theme](src/theme.css). The reading room and its catalog are kept out of the client build. The [Hebron scene](src/hebron.tsx) connects to the [panorama](src/israel.tsx). The [directory cover](src/cover.tsx) is exported separately for harav.fans.
 
 ## Verify
 
@@ -22,6 +22,10 @@ pnpm typecheck
 pnpm build
 ```
 
-The build checks the generated Hebrew pages, canonical URL, local assets, catalog links and artwork. The static site is in `out/`. The noindex `out/cover/` route is used only for directory assembly.
+The build checks the generated Hebrew pages, canonical URL, local assets, artwork and absence of unpublished content. The static site is in `out/`. The noindex `out/cover/` route is used only for directory assembly.
 
-Rabbi Kit updates arrive as pull requests for the release URL and pnpm lockfile. Verify the static build and review the site before merging. Publication is separate.
+Rabbi Kit updates arrive as pull requests for the release URL and pnpm lockfile. GitHub merges them after the required `verify` check passes.
+
+## Publish
+
+A push to `main` builds the site and sends the checked page and its assets to the [shared publisher](https://github.com/doradsoft/rabbi-kit/blob/main/infra/nginx/setup-harav-fans.md#4-continuous-deployment). The server keeps the previous release for rollback. Compare [release.txt](https://lior.harav.fans/release.txt) with the commit on `main`. Run **Verify** manually on `main` to retry. Revert a change to publish the previous content.

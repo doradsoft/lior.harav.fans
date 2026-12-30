@@ -420,15 +420,11 @@ export function LandOfIsrael() {
       aria-labelledby={id}
     >
       <title id={id}>
-        הארץ המובטחת במבט ממזרח. מנהר פרת בחזית ועד נהר מצרים משמאל. מעבר לכנרת
-        ולים המלח, אלומת אור עולה מחברון אל מערת המכפלה על רקע הים התיכון.
+        מבט ממזרח אל הים התיכון. מעבר לכנרת ולים המלח, אלומת אור עולה מחברון אל
+        מערת המכפלה.
       </title>
       <defs>
         <linearGradient id={id + "-edge"} x1="0" x2="0" y2="1">
-          <stop stopColor="var(--deep)" stopOpacity="0" />
-          <stop offset="1" stopColor="var(--deep)" />
-        </linearGradient>
-        <linearGradient id={id + "-east"}>
           <stop stopColor="var(--deep)" stopOpacity="0" />
           <stop offset="1" stopColor="var(--deep)" />
         </linearGradient>
@@ -442,23 +438,7 @@ export function LandOfIsrael() {
         <Euphrates id={id} />
       </g>
       <path d="M0 636H1100V700H0Z" fill={`url(#${id}-edge)`} />
-      <path d="M870 0H1095V700H870Z" fill={`url(#${id}-east)`} />
       <RiverBank />
-      <path fill="var(--deep)" d="M1094 0h7v700h-7z" />
-      <g
-        fill="#fff1b5"
-        stroke="#482936"
-        strokeWidth="5"
-        paintOrder="stroke"
-        fontFamily="var(--book)"
-        fontWeight="600"
-        fontSize="34"
-        textAnchor="middle"
-        direction="rtl"
-      >
-        <text transform="translate(112 201) rotate(-10)">נהר מצרים</text>
-        <text transform="translate(487 660) rotate(-4)">נהר פרת</text>
-      </g>
       <g transform="translate(500 296)">
         <circle
           className="hebron-point"

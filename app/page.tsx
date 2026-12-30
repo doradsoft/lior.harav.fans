@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
 import { edition } from "../src/catalog";
-import { Website } from "../src/website";
+import { Heading } from "@rabbi-kit/react";
+import { Landscape } from "../src/landscape";
 
 export const metadata: Metadata = {
   title: edition.rabbi.name + " | harav.fans",
-  description: edition.rabbi.bio,
+  description: "הרב דוב ליאור, לשעבר רב קריית ארבע וחברון וראש ישיבת ניר.",
   alternates: { canonical: "https://lior.harav.fans/" },
   icons: { icon: "/icon.svg" },
 };
 
 export default function Page() {
-  return <Website />;
+  return (
+    <Landscape
+      book={edition.book}
+      theme={edition.theme}
+      heading={<Heading edition={edition} />}
+    />
+  );
 }
