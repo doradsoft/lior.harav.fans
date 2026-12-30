@@ -12,8 +12,8 @@ importers:
         specifier: 6.0.0
         version: 6.0.0
       '@rabbi-kit/react':
-        specifier: https://github.com/doradsoft/rabbi-kit/releases/download/v0.1.0/rabbi-kit-react-0.1.0.tgz
-        version: https://github.com/doradsoft/rabbi-kit/releases/download/v0.1.0/rabbi-kit-react-0.1.0.tgz(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: https://github.com/doradsoft/rabbi-kit/releases/download/v0.1.1/rabbi-kit-react-0.1.1.tgz
+        version: https://github.com/doradsoft/rabbi-kit/releases/download/v0.1.1/rabbi-kit-react-0.1.1.tgz(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       lucide-react:
         specifier: 1.97.0
         version: 1.97.0(@types/react@19.3.4)(react@19.3.1)
@@ -338,9 +338,9 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@rabbi-kit/react@https://github.com/doradsoft/rabbi-kit/releases/download/v0.1.0/rabbi-kit-react-0.1.0.tgz':
-    resolution: {integrity: sha512-f8zFVdEVDuT3VFLGiQPUK29Sh4UFYFIOvpp9vlvKvnlZSEACtB5LdPlLKw3sSM4NSL6zzXXpCYUwdvCwYGLNkg==, tarball: https://github.com/doradsoft/rabbi-kit/releases/download/v0.1.0/rabbi-kit-react-0.1.0.tgz}
-    version: 0.1.0
+  '@rabbi-kit/react@https://github.com/doradsoft/rabbi-kit/releases/download/v0.1.1/rabbi-kit-react-0.1.1.tgz':
+    resolution: {integrity: sha512-WODyX4PHgPOd0nV3YtA7p1dB+zXv0pPExt2qS/vFNNKRTMRr8XEVrK42FK3Pzx4CMPqeh1mcCZ4cqGuS4G5PFg==, tarball: https://github.com/doradsoft/rabbi-kit/releases/download/v0.1.1/rabbi-kit-react-0.1.1.tgz}
+    version: 0.1.1
     peerDependencies:
       react: ^19.0.0
       react-dom: ^19.0.0
@@ -669,7 +669,7 @@ snapshots:
   '@next/swc-win32-x64-msvc@16.5.3':
     optional: true
 
-  '@rabbi-kit/react@https://github.com/doradsoft/rabbi-kit/releases/download/v0.1.0/rabbi-kit-react-0.1.0.tgz(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@rabbi-kit/react@https://github.com/doradsoft/rabbi-kit/releases/download/v0.1.1/rabbi-kit-react-0.1.1.tgz(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@fontsource-variable/frank-ruhl-libre': 6.0.0
       '@fontsource-variable/heebo': 6.0.0
