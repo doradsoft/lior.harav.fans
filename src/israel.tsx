@@ -188,19 +188,7 @@ function Highlands() {
         d="M304 300l114-23-55 22-32 4ZM419 293l74-24-45 24ZM562 283l43-19 30 14-29-6-17 12ZM669 264l69 12 32-12-33 17Z"
       />
       <path
-        fill="#444154"
-        d="M721 293l100-38 40 1 23-22 33-54 29 30 34 9 24 19 41-10 55-7v102l-263 33Z"
-      />
-      <path
         fill="#b66e61"
-        d="M753 291l67-37 28-10 18-21 21-12 28-37 14 14 13 24 22-7 29 28 67 14-76-1-25-19-13 18-25-41-17 25 12 14-23 15-25-9-30 22-11-10Z"
-      />
-      <path
-        fill="#ffe5ac"
-        d="M834 251l33-32 18-9 30-36 28 38 11 2 9-11 28 28-29-15-15 8-12-21-5 7-14-23-5 16-11 2-11 22-13-3Z"
-      />
-      <path
-        fill="#e69559"
         d="M730 297l96-22-5 15 55-30 61-12 9 18 71-27-18 24 101-12v75Z"
       />
       <path
@@ -247,6 +235,8 @@ function Highlands() {
 }
 
 function Rift() {
+  const jordan =
+    "M886 329Q864 327 845 337T816 345Q804 344 796 358M753 361c-23-7-30 11-52 2-25-10-17 7-47 0s-56 15-92 8";
   return (
     <g>
       <path
@@ -258,13 +248,13 @@ function Rift() {
         fill="#546349"
       />
       <path
-        d="M902 329q-20 19-59 17t-47 12M753 361c-23-7-30 11-52 2-25-10-17 7-47 0s-56 15-92 8"
+        d={jordan}
         stroke="#ffda77"
         strokeWidth="9"
         fill="none"
       />
       <path
-        d="M902 329q-20 19-59 17t-47 12M753 361c-23-7-30 11-52 2-25-10-17 7-47 0s-56 15-92 8"
+        d={jordan}
         stroke="#459ba5"
         strokeWidth="5"
         fill="none"
@@ -282,6 +272,39 @@ function Rift() {
       <path
         d="M751 361l26-5-5 4ZM484 375l35-10-20 9 49-1-30 3Z"
         fill="#ffe397"
+      />
+    </g>
+  );
+}
+
+// Looking west, the eastern slopes are in front of the upper Jordan.
+// The river emerges from behind Hermon and runs left into the Kinneret.
+function Hermon() {
+  return (
+    <g>
+      <path
+        fill="#393b51"
+        d="M810 368l38-18 24-27 13-28 18-18 19-36 27 38 13 7 14-10 27 23 26 8 28 17 43-10v66H836Z"
+      />
+      <path
+        fill="#b66e61"
+        d="M811 368l37-18 24-27 13-28 18-18 19-36-3 29-12 17 8 9-31 20-4 17-18 9-6 13ZM926 255l23 24 13 7 14-10 27 23 26 8 20 13-47-12-26-21-16 14-13-7ZM909 331l32-33 6 9-16 17 4 6-44 18Z"
+      />
+      <path
+        fill="#ffe5ac"
+        d="M870 327l15-32 18-18 19-36 27 38 13 7 14-10 27 23-28-12-15 9-16-8-8-15-5 5-10-19-5 18-10 8-12 18-6-2Z"
+      />
+      <path
+        fill="#fffbdb"
+        d="M891 292l12-15 19-36-3 13-14 26ZM922 241l14 19-12-10-5 4Z"
+      />
+      <path
+        fill="#915049"
+        d="M810 368l56-19 29 4 26-17 33-9 17-16 39 18 16-5 74 17v43H823Z"
+      />
+      <path
+        fill="#eba25c"
+        d="M810 368l56-19 29 4-32 1-16 11ZM884 364l37-28 33-9 17-16-13 23-28 6ZM985 327l25 2 16-5 49 12-45-5-20 8Z"
       />
     </g>
   );
@@ -420,15 +443,11 @@ export function LandOfIsrael() {
       aria-labelledby={id}
     >
       <title id={id}>
-        הארץ המובטחת במבט ממזרח. מנהר פרת בחזית ועד נהר מצרים משמאל. מעבר לכנרת
-        ולים המלח, אלומת אור עולה מחברון אל מערת המכפלה על רקע הים התיכון.
+        מבט ממזרח אל הים התיכון. מעבר לכנרת ולים המלח, אלומת אור עולה מחברון אל
+        מערת המכפלה.
       </title>
       <defs>
         <linearGradient id={id + "-edge"} x1="0" x2="0" y2="1">
-          <stop stopColor="var(--deep)" stopOpacity="0" />
-          <stop offset="1" stopColor="var(--deep)" />
-        </linearGradient>
-        <linearGradient id={id + "-east"}>
           <stop stopColor="var(--deep)" stopOpacity="0" />
           <stop offset="1" stopColor="var(--deep)" />
         </linearGradient>
@@ -438,27 +457,12 @@ export function LandOfIsrael() {
         <EgyptAndSinai />
         <Highlands />
         <Rift />
+        <Hermon />
         <EasternDesert />
         <Euphrates id={id} />
       </g>
       <path d="M0 636H1100V700H0Z" fill={`url(#${id}-edge)`} />
-      <path d="M870 0H1095V700H870Z" fill={`url(#${id}-east)`} />
       <RiverBank />
-      <path fill="var(--deep)" d="M1094 0h7v700h-7z" />
-      <g
-        fill="#fff1b5"
-        stroke="#482936"
-        strokeWidth="5"
-        paintOrder="stroke"
-        fontFamily="var(--book)"
-        fontWeight="600"
-        fontSize="34"
-        textAnchor="middle"
-        direction="rtl"
-      >
-        <text transform="translate(112 201) rotate(-10)">נהר מצרים</text>
-        <text transform="translate(487 660) rotate(-4)">נהר פרת</text>
-      </g>
       <g transform="translate(500 296)">
         <circle
           className="hebron-point"

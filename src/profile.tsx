@@ -1,108 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowDown, Play } from "lucide-react";
+import { useState } from "react";
+import { Play } from "lucide-react";
 import { Heading, SourceLink, sections, type Actions } from "@rabbi-kit/react";
 import type { Edition } from "./catalog";
 import { HebronTitle } from "./art";
-import { Hills } from "./hebron";
-import { LandOfIsrael } from "./israel";
+import { Scene, Panorama } from "./landscape";
 import { Season } from "./seasons";
 import { Evening } from "./evening";
 
 type Props = { edition: Edition } & Actions;
 type SceneProps = { edition: Edition; night: boolean; toggle: () => void };
-
-function Scene({ edition, night, toggle }: SceneProps) {
-  const scene = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const panel = scene.current!;
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const cave = panel.querySelector(".sanctuary")!;
-    const land = panel.parentElement!.querySelector("#land")!;
-    const panorama = land.querySelector(".panorama")!;
-    const hebron = panorama.querySelector(".hebron-point")!;
-    const beam = panorama.querySelector(".hebron-beam polygon")!;
-    let frame = 0;
-    let previousOffset: number | undefined;
-    const paint = () => {
-      frame = 0;
-      const box = panel.getBoundingClientRect();
-      const offset = reduced.matches
-        ? 0
-        : Math.min(box.height, Math.max(0, -box.top));
-      if (offset === previousOffset) return;
-      previousOffset = offset;
-      panel.style.setProperty("--depth", offset + "px");
-
-      // The city moves in parallax. Trace the light up to the two faces
-      // of the enclosure, even as the panorama shifts on narrower screens.
-      const base = panorama.getBoundingClientRect();
-      const spot = hebron.getBoundingClientRect();
-      const walls = cave.getBoundingClientRect();
-      const x = spot.left + spot.width / 2 - base.left;
-      const y = spot.top + spot.height / 2 - base.top;
-      const point = (a: number, b: number) =>
-        [
-          walls.left - base.left + a * walls.width,
-          walls.top - base.top + b * walls.height,
-        ].join(",");
-      beam.setAttribute(
-        "points",
-        `${x - 2},${y} ${point(0.33, 0.903)} ${point(0.62, 0.84)} ${point(0.95, 0.946)} ${x + 2},${y}`,
-      );
-    };
-    const queue = () => {
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-    paint();
-    const resize = new ResizeObserver(() => {
-      previousOffset = undefined;
-      queue();
-    });
-    resize.observe(panel);
-    resize.observe(land);
-    resize.observe(panorama);
-    window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", queue);
-    reduced.addEventListener("change", queue);
-    return () => {
-      resize.disconnect();
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", queue);
-      window.removeEventListener("resize", queue);
-      reduced.removeEventListener("change", queue);
-    };
-  }, []);
-  return (
-    <div ref={scene} className="scene">
-      <div className="intro">
-        <h1>
-          <Heading edition={edition} />
-        </h1>
-        <p>מתורתו של רב קריית ארבע וחברון</p>
-        <a className="enter" href="#land">
-          על יישוב הארץ <ArrowDown size={21} aria-hidden />
-        </a>
-      </div>
-      <div className="cityscape">
-        <Hills />
-        <button
-          className="scene-link sun-switch"
-          onClick={toggle}
-          aria-label={night ? "זריחה" : "שקיעה"}
-          title={night ? "זריחה" : "שקיעה"}
-        />
-        <a
-          className="scene-link volume-link"
-          title="לשאלות ותשובות"
-          aria-label="לשאלות ותשובות"
-          href="#responsa"
-        />
-      </div>
-    </div>
-  );
-}
 
 function resource(edition: Edition, id: string) {
   const item = edition.rabbi.resources.find((item) => item.id === id);
@@ -196,12 +104,7 @@ function Land({ edition, open }: Props) {
           ))}
         </div>
       </div>
-      <div className="panorama">
-        <svg className="hebron-beam" aria-hidden="true">
-          <polygon />
-        </svg>
-        <LandOfIsrael />
-      </div>
+      <Panorama />
     </section>
   );
 }
@@ -353,7 +256,11 @@ export function Profile({
 }: SceneProps & Actions) {
   return (
     <main>
-      <Scene edition={edition} toggle={toggle} night={night} />
+      <Scene
+        heading={<Heading edition={edition} />}
+        toggle={toggle}
+        night={night}
+      />
       <Land edition={edition} open={open} />
       <Responsa edition={edition} />
       <Year edition={edition} open={open} />

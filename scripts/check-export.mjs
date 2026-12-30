@@ -44,24 +44,41 @@ for (const [, image] of body.matchAll(/\/figures\/([\w.-]+)/g))
   assert.equal(image, portrait);
 const main = body.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];
 assert(main, "Missing main content");
-for (const id of ["library", "about", "land", "responsa"]) {
-  assert(main.includes('id="' + id + '"'), "Missing section " + id);
-  assert(body.includes('href="#' + id + '"'), "Missing navigation to " + id);
+for (const expected of [
+  'class="scene"',
+  'class="sanctuary"',
+  'class="promised-land"',
+  'class="hebron-point"',
+  'class="hebron-beam"',
+  'class="farewell"',
+  'viewBox="0 0 1440 260"',
+])
+  assert(main.includes(expected), "Missing illustration: " + expected);
+assert.match(main, /class="scene-link sun-switch"/);
+assert.match(body, /<h1>.*דוב ליאור<\/h1>/);
+assert.match(body, /aria-label="תאורת לילה"/);
+assert.doesNotMatch(
+  body,
+  /<dialog\b|<nav\b|<input\b|<article\b|<blockquote\b|<h2\b|class="(?:arch|volumes|subjects|goodbye)"/,
+);
+for (const [, target] of body.matchAll(/<a\b[^>]*href="#([^"]+)"/g)) {
+  assert(body.includes('id="' + target + '"'), "Broken link to #" + target);
 }
-assert.match(main, /class="hebron-beam"/);
-assert.match(main, /class="volumes"/);
-assert.equal(main.match(/aria-controls="answer"/g)?.length, 4);
-assert.equal(main.match(/class="arch"/g)?.length, 4);
-const search =
-  body.match(/<dialog\b[^>]*rk-search[^>]*>[\s\S]*?<\/dialog>/)?.[0] ?? "";
-assert.match(search, /<input\b[^>]*type="search"/);
-const resources = [...search.matchAll(/<a\b[^>]*\shref="([^"]+)"/g)];
-assert(resources.length, "Empty catalog");
-for (const [, url] of resources)
-  assert(
-    main.includes('href="' + url + '"'),
-    "Only available in search: " + url,
-  );
+
+// The catalog must not be in the client chunks or RSC payload either.
+const unpublished = [
+  /נהר פרת|נהר מצרים|על יישוב הארץ|הארץ המובטחת/,
+  /שיעורים לפרשות|מתוך מכתב הפרידה|פרשת תולדות/,
+  /land-settlement|shabbat-breakfast|lost-property/,
+  /youtube\.com\/watch|yeshiva\.org\.il\/(?:ask|midrash)|www\.srugim\.co\.il|www\.rabanim\.org/,
+];
+for (const file of readdirSync(root, { recursive: true })) {
+  if (/\.(?:html|txt|js|json|rsc|map|css|svg|xml)$/.test(file)) {
+    const contents = read(file);
+    for (const pattern of unpublished)
+      assert.doesNotMatch(contents, pattern, "Unpublished content in " + file);
+  }
+}
 
 const cover = page("cover/index.html");
 assert.match(cover, /<main class="rk spread" dir="rtl">\s*<a class="cover" /);
