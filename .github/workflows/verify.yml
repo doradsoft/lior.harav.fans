@@ -44,4 +44,4 @@ jobs:
     permissions:
       contents: write
       id-token: write
-    uses: doradsoft/rabbi-kit/.github/workflows/publish-site.yml@6499729e02a553085313c4f27b82b9dc5e1dea72
+    uses: doradsoft/rabbi-kit/.github/workflows/publish-site.yml@776630e90ab3487e09d35ad2d1dd05974e948085
